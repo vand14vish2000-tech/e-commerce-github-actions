@@ -9,7 +9,7 @@ jobs:
   Code-linter:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v7
 
       - name: Set up Python
