@@ -1,10 +1,10 @@
 # Goal: To build a CI/CD pipeline (just dummy)
-name: CICD Demo
+#name: CICD Demo
 
-on:
-  push: 
+#on:
+  #push: 
 
-jobs:
+jobs
   # CI
   code:
     runs-on: ubuntu-latest

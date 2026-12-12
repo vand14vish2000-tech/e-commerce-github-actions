@@ -1,11 +1,11 @@
 # Goal: To say Hello and tell the titles / Name of repository
 
 # Start with naming your workflow 
-name: Hello
+#name: Hello
 
 # when the workflow runs
-on: 
-  push:
+#on: S
+ # push:
     
 # What workflow does  
 jobs:
