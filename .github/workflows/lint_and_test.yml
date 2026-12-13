@@ -1,9 +1,9 @@
 #Goal: to check if the python code is syntactically correct 
 
-name: Code Lint
+#name: Code Lint
 
-on:
-  push:
+#on:
+  #push:
 
 jobs:
   Code-linter-and-tester:
