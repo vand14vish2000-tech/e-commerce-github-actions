@@ -1,26 +1,26 @@
 # Goal: To run the countinous integration workflow for the e-commerce project.
 # workflow_calling this workflow from other workflows: Lint and Test, Docker Build and Push, and Deployment workflows.
 
-#name: Continuous Integration
+name: Continuous Integration
 
-#on:
-   #push:
+on:
+  push:
 
-#jobs:
-  # Code
+jobs:
+  #Code
 
-  #code-lint-and-test:
-    uses: ./.github/workflows/lint_and_test.yml
+  code-lint-and-test:
+  uses: ./.github/workflows/lint_and_test.yml
 
   # Build 
-  #build-and-push-docker-image:
-    secrets: inherit
-    needs: code
-    uses: ./.github/workflows/docker.yml     
+  build-and-push-docker-image:
+  secrets: inherit
+  needs: code
+  uses: ./.github/workflows/docker.yml     
 
   # Deploy
 
-  #deploy:
+  deploy:
     secrets: inherit
     needs: [code, build-and-push-docker-image]
     uses: ./.github/workflows/cd.yml
