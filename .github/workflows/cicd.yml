@@ -1,34 +1,26 @@
-# Goal: To build a CI/CD pipeline (just dummy)
-#name: CICD Demo
+# Goal: To run the countinous integration workflow for the e-commerce project.
+# workflow_calling this workflow from other workflows: Lint and Test, Docker Build and Push, and Deployment workflows.
+
+#name: Continuous Integration
 
 #on:
-  #push: 
+   #push:
 
-jobs
-  # CI
-  code:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Clone the code
-        uses: actions/checkout@v7
-  build:
+#jobs:
+  # Code
+
+  #code-lint-and-test:
+    uses: ./.github/workflows/lint_and_test.yml
+
+  # Build 
+  #build-and-push-docker-image:
+    secrets: inherit
     needs: code
-    runs-on: ubuntu-latest
-    steps:
-      - name: Build the code with Docker
-        uses: docker/setup-buildx-action@v4
-      
-  test:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Test the application 
-        run: echo "test passed"
+    uses: ./.github/workflows/docker.yml     
 
-  # CD      
-  deploy: 
-    needs: [code,build,test]
-    runs-on: ubuntu-latest
-    steps:
-      - name: deploy the app on server
-        run: echo "Application Deployed "
+  # Deploy
+
+  #deploy:
+    secrets: inherit
+    needs: [code, build-and-push-docker-image]
+    uses: ./.github/workflows/cd.yml
