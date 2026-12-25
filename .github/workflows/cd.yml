@@ -1,16 +1,19 @@
-# Goal: To deploy the built and tested image to an EC2 instance.
 
-name: CD 
+# Goal: Deploy the built and tested Docker image
+# to an EC2 instance.
 
-on: 
-  workflow_call:
+name: CD
+
+on:
+    workflow_call:
 
 jobs:
   deploy:
-      runs-on: self-hosted
-      steps:
-        - name: Checkout code
-          uses: actions/checkout@v7
+    runs-on: self-hosted
 
-        - name: Run Docker Container
-          run: docker compose up -d
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Run Docker Container
+        run: docker compose up -d

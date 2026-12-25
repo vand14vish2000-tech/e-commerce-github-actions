@@ -7,20 +7,18 @@ on:
   push:
 
 jobs:
-  #Code
-
   code-lint-and-test:
-  uses: ./.github/workflows/lint_and_test.yml
+         uses: ./.github/workflows/lint_and_test.yml
 
   # Build 
   build-and-push-docker-image:
-  secrets: inherit
-  needs: code
-  uses: ./.github/workflows/docker.yml     
+        secrets: inherit
+        needs: code
+        uses: ./.github/workflows/docker.yml     
 
   # Deploy
 
   deploy:
-    secrets: inherit
-    needs: [code, build-and-push-docker-image]
-    uses: ./.github/workflows/cd.yml
+        secrets: inherit
+        needs: [code-lint-and-test,build-and-push-docker-image]
+        uses: ./.github/workflows/cd.yml
