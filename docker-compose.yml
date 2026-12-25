@@ -1,6 +1,5 @@
 services:
-
-app:
+  app:
     image: vand14/e-commerce-python:latest
     ports:
       - "80:80"
